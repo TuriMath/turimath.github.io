@@ -62,6 +62,10 @@ loadTheorems().then(async list => {
     doc.append(el('h3', 'What Mathlib already has', 'chalk'));
     doc.append(miniMarkdown(t.mathlib));
   }
+  if (t.prior) {
+    doc.append(el('h3', 'Prior work elsewhere', 'chalk'));
+    doc.append(miniMarkdown(t.prior));
+  }
   doc.append(el('h3', 'Every attempt', 'chalk'));
   note().append('The full history, including rejected statements and failed attempts, is on ', link(t.url, 'issue #' + t.number), '.');
 }).catch(() => fail('Couldn\'t reach GitHub just now. Every theorem is an issue in TuriMath/theorems.'));

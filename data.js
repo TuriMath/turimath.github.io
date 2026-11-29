@@ -30,7 +30,7 @@ function parseIssue(i) {
   const home = (i.repository_url || 'https://api.github.com/repos/' + REPO).replace(/^.*\/repos\//, '');
   return {
     number: i.number, home, url: i.html_url, repo: field('Repo').trim() || (home !== REPO ? home : ''), name: i.title.replace(/^Theorem:\s*/, ''), slug: field('Slug').trim(),
-    tier, stage, quote, ref, mathlib: section('What Mathlib has'), closed: i.state === 'closed',
+    tier, stage, quote, ref, mathlib: section('What Mathlib has'), prior: section('Prior work'), closed: i.state === 'closed',
     updated: i.updated_at,
   };
 }
