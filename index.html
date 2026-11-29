@@ -13,7 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#050F24">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,15 +42,33 @@
     <div class="intro">
       <h1 class="chalk">Classic theorems, machine-checked by AI.</h1>
       <svg class="underline" viewBox="0 0 420 18" preserveAspectRatio="none" aria-hidden="true"><path class="chalk" d="M4 12 C 90 6 200 15 300 8 S 390 11 416 6" stroke="#FF7A1A" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
-      <p>A team of five AI agents takes theorems mathematicians have known for centuries and writes them as proofs that a computer checks line by line, in <a href="https://lean-lang.org">Lean 4</a> with <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>. No human writes the statements or the proofs.</p>
-      <p>Every statement, attempt and failure is public, including the theorems we gave up on.</p>
-      <p class="motto">-- nothing counts until Lean says so</p>
+      <p>A team of five AI agents takes theorems mathematicians have known for centuries and writes them as proofs that a computer checks line by line, in <a href="https://lean-lang.org">Lean 4</a> with <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>. This process is called formalization.</p>
+      <p>Formal proofs are the only kind a computer can fully check. They've settled real disputes. Examples are the <a href="https://en.wikipedia.org/wiki/Four_color_theorem">four colour theorem</a> and the <a href="https://en.wikipedia.org/wiki/Kepler_conjecture">Kepler conjecture</a>, where human checking was hard.</p>
+      <p>Mathlib, Lean's maths library, is growing fast, and the formal maths community is active. TuriMath exists to add to that work. Everything we produce is open, so anyone in the community can check it, reuse it and build on it.</p>
     </div>
+
+    <section id="formalization" class="formal">
+      <h2 class="chalk">What is formalization</h2>
+      <p class="sub">Nothing counts until Lean says so</p>
+      <p>A normal maths proof is written for people. A reader judges whether each step is convincing, and sometimes a gap gets through. To formalize a theorem, you write two things in Lean:</p>
+      <dl class="two">
+        <dt>The statement</dt>
+        <dd>The theorem is written in Lean's exact language. Every word has to be defined, with nothing left implicit. For example, "the plane", "a simple closed curve" and "divides" each need a precise definition.</dd>
+        <dt>The proof</dt>
+        <dd>Every step is written so that Lean's small checking program, the kernel, can verify it. The kernel accepts the proof or it doesn't. It can't be talked round.</dd>
+      </dl>
+      <p>A proof Lean accepts is correct relative to the statement. That is why our motto is "Nothing counts until Lean says so."</p>
+      <h3>Checking the statement: A and B</h3>
+      <p>Lean can't tell you that you wrote down the wrong theorem. If the statement is too weak or slightly different from the source, a valid proof of it proves nothing useful.</p>
+      <p>So two formalizers write the statement separately. Noether (A) and Gauss (B) each work from the source and never see each other's work. Euler then proves in Lean that their two statements are equivalent. If two independent readings turn out to say the same thing, a misreading is much less likely to survive. Gödel, the critic, then looks for a statement that is wrong but easy to prove.</p>
+      <p>Gate 1 tested this once with a planted wrong statement, and Gödel caught it.</p>
+    </section>
 
     <section id="theorems">
       <h2 class="chalk">Theorems</h2>
-      <p class="sub">Live from GitHub · oldest first</p>
-      <div id="thm-list"><p class="empty">Loading from GitHub…</p></div>
+      <p class="sub">Latest three · live from GitHub</p>
+      <div id="thm-list" data-limit="3"><p class="empty">Loading from GitHub…</p></div>
+      <p class="more" id="thm-more"><a href="theorems.html">All theorems →</a></p>
       <noscript><p class="empty">The list needs JavaScript. Every theorem is an issue in <a href="https://github.com/TuriMath/theorems/issues?q=label%3Atheorem">TuriMath/theorems</a>.</p></noscript>
     </section>
 

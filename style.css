@@ -1,9 +1,9 @@
-/* TuriMath: blueprint paper, chalk ink. Same palette as the org banner (TuriMath/.github brand/src). */
+/* TuriMath: blackboard, chalk ink, one orange accent. */
 :root{
   color-scheme:dark;
-  --paper-0:#050F24; --paper-1:#0A1D40; --paper-2:#0F2856;
-  --chalk:#EAF2FF; --muted:#B4C8E6; --faint:#7E9BC6; --sky:#8FC1FF; --orange:#FF7A1A;
-  --line:rgba(234,242,255,.18); --line-strong:rgba(234,242,255,.35); --panel:rgba(5,15,36,.55);
+  --paper-0:#000000; --paper-1:#080808; --paper-2:#121212;
+  --chalk:#F2F2F2; --muted:#BDBDBD; --faint:#858585; --sky:#FFFFFF; --orange:#FF7A1A;
+  --line:rgba(242,242,242,.16); --line-strong:rgba(242,242,242,.32); --panel:rgba(255,255,255,.03);
   --hand:"Caveat",cursive;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
@@ -12,7 +12,7 @@
 html{-webkit-text-size-adjust:100%;background:var(--paper-0)}
 body{
   margin:0;color:var(--chalk);font:400 17px/1.65 var(--sans);padding-inline:16px;-webkit-font-smoothing:antialiased;min-height:100vh;
-  background:radial-gradient(ellipse at 45% 30%,var(--paper-2) 0%,var(--paper-1) 45%,var(--paper-0) 100%) fixed;
+  background:radial-gradient(ellipse at 50% 0%,var(--paper-2) 0%,var(--paper-0) 70%) no-repeat,var(--paper-0);
 }
 a{color:inherit;text-decoration-color:var(--faint);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{color:var(--sky);text-decoration-color:currentColor}
@@ -35,6 +35,13 @@ nav a{text-decoration:none}
 .intro p{margin:0 0 14px;color:var(--muted);max-width:60ch}
 .intro .motto{font:400 14px/1.4 var(--mono);color:var(--faint);margin-top:20px}
 
+/* what is formalization */
+.formal p{margin:0 0 14px;max-width:62ch;color:var(--muted)}
+.formal h3{font:700 30px/1 var(--hand);margin:30px 0 12px}
+.formal .two{margin:6px 0 20px;max-width:62ch}
+.formal dt{font:600 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--orange);margin-top:14px}
+.formal dd{margin:4px 0 0;padding-left:14px;border-left:1.5px solid var(--line-strong)}
+
 
 section{padding-block:44px;border-top:1.5px dashed var(--line)}
 h2{font:700 40px/1 var(--hand);margin:0 0 6px}
@@ -48,6 +55,7 @@ h2+.sub{font:400 13px/1.5 var(--mono);color:var(--faint);margin:0 0 26px}
 .badge{font:500 11.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:6px 8px;border:1.5px solid var(--line-strong);white-space:nowrap;color:var(--sky)}
 .badge.verified{color:var(--paper-0);background:var(--orange);border-color:var(--orange)}
 .badge.parked{color:var(--muted);border-style:dashed}
+.more{font:400 14px/1.4 var(--mono);margin:22px 0 0}
 .empty,.note{font-size:14.5px;color:var(--muted);margin:14px 0 0}
 
 /* team */
@@ -72,14 +80,14 @@ blockquote.source{margin:24px 0 6px;padding:18px 22px;border:1.5px solid var(--l
 .track div{padding:10px 12px;border-left:1.5px solid var(--line-strong);font:400 12px/1.35 var(--mono);color:var(--faint)}
 .track div:first-child{border-left:0}
 .track b{display:block;font:700 22px/1.1 var(--hand);color:var(--muted)}
-.track .done{background:rgba(143,193,255,.10)} .track .done b{color:var(--chalk)}
+.track .done{background:rgba(255,255,255,.08)} .track .done b{color:var(--chalk)}
 .track .now{background:rgba(255,122,26,.16)} .track .now b{color:var(--orange)}
 .doc h3{font:700 30px/1 var(--hand);margin:34px 0 10px}
 .doc p{margin:0 0 1em}
-pre{font:400 13.5px/1.6 var(--mono);background:rgba(7,28,60,.75);border:1.5px solid var(--line-strong);padding:16px 18px;overflow-x:auto;margin:0 0 10px;color:var(--chalk)}
+pre{font:400 13.5px/1.6 var(--mono);background:rgba(255,255,255,.04);border:1.5px solid var(--line-strong);padding:16px 18px;overflow-x:auto;margin:0 0 10px;color:var(--chalk)}
 code{font-family:var(--mono);font-size:.88em}
 .doc .md ul{padding-left:20px;margin:0 0 1em} .doc .md li{margin:.3em 0;color:var(--muted)}
-.doc .md code{background:rgba(7,28,60,.6);border:1px solid var(--line);padding:.05em .35em}
+.doc .md code{background:rgba(255,255,255,.06);border:1px solid var(--line);padding:.05em .35em}
 details summary{cursor:pointer;font:400 13px/1.4 var(--mono);color:var(--sky);margin:6px 0 10px}
 .back{font:400 13px/1.4 var(--mono);color:var(--muted)}
 
@@ -92,3 +100,4 @@ details summary{cursor:pointer;font:400 13px/1.4 var(--mono);color:var(--sky);ma
 }
 @media (prefers-reduced-motion:no-preference){ .underline path{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.4s .2s ease-out forwards} }
 @keyframes draw{to{stroke-dashoffset:0}}
+.all{border-top:0;padding-top:28px}

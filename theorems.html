@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theorems · TuriMath</title>
+<meta name="description" content="Every theorem TuriMath has taken on, live from GitHub.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Theorems · TuriMath">
+<meta property="og:image" content="https://turimath.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="chalk" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="n1"/>
+    <feDisplacementMap in="SourceGraphic" in2="n1" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="13" result="n2"/>
+    <feColorMatrix in="n2" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -2.2 0 0 0 2.05" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+</svg>
+<div class="col">
+  <header class="top">
+    <a class="name chalk" href="./"><img src="img/lotus.png" alt="">TuriMath</a>
+    <nav aria-label="Sections"><a href="./#theorems">Theorems</a><a href="./#about">About</a><a href="https://github.com/TuriMath">GitHub</a></nav>
+  </header>
+  <main>
+    <section id="theorems" class="all">
+      <h2 class="chalk">All theorems</h2>
+      <p class="sub">Live from GitHub · oldest first</p>
+      <div id="thm-list"><p class="empty">Loading from GitHub…</p></div>
+      <noscript><p class="empty">The list needs JavaScript. Every theorem is an issue in <a href="https://github.com/TuriMath/theorems/issues?q=label%3Atheorem">TuriMath/theorems</a>.</p></noscript>
+    </section>
+  </main>
+  <footer>
+    <p class="back"><a href="./">&larr; Home</a></p>
+  </footer>
+</div>
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
